@@ -26,19 +26,10 @@ Use `--work-directory` option in this case.
 mkdir -p $HOME/tmp/rpmlb_work_dir
 ```
 
-### Why Internal Copr?
+### Setting for Copr
 
-In this example, I will use `rhpkg` and "Internal Copr" [3].
-Why do I prefer Internal Copr than Fedora Copr to build in this example?
-The reason is right now, on Fedora Copr, you might need to wait 30 minutes or 1 hour for each package build as queue, because many people are using this.
-`rpmlb` need to build total 140 packages from Ruby on Rails recipe.
-This is what we have to solve for Fedora Copr. I am discussing Copr engineer about it.
-But right now Internal Copr is better. We do not need to wait..
-
-### Setting for Internal Copr
-
-Create copr repository "rh-ror50-test" on Internal Copr.
-Login Internal Copr. Create new project.
+Create copr repository "rh-ror50-test" on Copr.
+Create new project.
 This page [3] is my project for that on Fedora Copr. Basically same setting with that.
 
 ```
