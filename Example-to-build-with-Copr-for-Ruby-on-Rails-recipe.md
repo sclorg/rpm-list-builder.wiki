@@ -6,9 +6,9 @@ This document's concept is to show actual command example accurately for people 
 ## Download
 
 ```
-git clone git@github.com:sclorg/rpm-list-builder.git
-git clone git@github.com:sclorg/rhscl-rebuild-recipes.git
-cd rpm-list-builder
+$ git clone git@github.com:sclorg/rpm-list-builder.git
+$ git clone git@github.com:sclorg/rhscl-rebuild-recipes.git
+$ cd rpm-list-builder
 ```
 
 ## Install
@@ -23,7 +23,7 @@ Create working directory before running `rpmlb` with `--work-directory`.
 Use `--work-directory` option in this case.
 
 ```
-mkdir -p $HOME/tmp/rpmlb_work_dir
+$ mkdir -p $HOME/tmp/rpmlb_work_dir
 ```
 
 ### Setting for Copr
@@ -42,7 +42,7 @@ Create `${HOME}/.config/copr-internal` file for `copr-cli` command.
 You can get the content of the file from somewhere of the Internal Copr web site.
 
 ```
-cat ~/.config/copr-internal 
+$ cat ~/.config/copr-internal 
 [copr-cli]
 login = nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
 username = your_account_name
@@ -58,7 +58,7 @@ Below are `rpmlb` command to build with `rhpkg` and "Internal Copr".
 Let's run.
 
 ```
-rpmlb \
+$ rpmlb \
   --download rhpkg \
   --branch rhscl-2.4-rh-ror50-rhel-7 \
   --work-directory $HOME/tmp/rpmlb_work_dir \
@@ -72,7 +72,7 @@ rpmlb \
 You can check created directories under the working directory.
 
 ```
-ls $HOME/tmp/rpmlb_work_dir
+$ ls $HOME/tmp/rpmlb_work_dir
 001/  008/  015/  022/  029/  036/  043/  050/  057/  064/  071/  078/  085/  092/  099/
 002/  009/  016/  023/  030/  037/  044/  051/  058/  065/  072/  079/  086/  093/  100/
 003/  010/  017/  024/  031/  038/  045/  052/  059/  066/  073/  080/  087/  094/  101/
@@ -89,7 +89,7 @@ Sample is a case to resume from 012's package build.
 Take note that `--download` option are removed to run building only on below command.
 
 ```
-rpmlb \
+$ rpmlb \
   --work-directory $HOME/tmp/rpmlb_work_dir \
   --build custom \
   --custom-file tests/fixtures/custom/rhpkg_internal_copr.yml \
