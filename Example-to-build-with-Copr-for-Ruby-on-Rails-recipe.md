@@ -38,11 +38,15 @@ Update Settings -> 2. Build options
   External repositories: http://mirror.centos.org/centos/7/sclo/x86_64/rh/ 
 ```
 
-Create `${HOME}/.config/copr-internal` file for `copr-cli` command.
+Create Copr configuration file (= describe `$COPR_CONFIG_FILE`) for `copr-cli` command.
 You can get the content of the file from somewhere of the Internal Copr web site.
 
+* `${HOME}/.config/copr` (for the case of Fedora Copr and `fedpkg`)
+or
+* `${HOME}/.config/copr-internal` (for the case of Internal Copr and `rhpkg`)
+
 ```
-$ cat ~/.config/copr-internal 
+$ cat $COPR_CONFIG_FILE 
 [copr-cli]
 login = nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
 username = your_account_name
