@@ -38,7 +38,7 @@ Update Settings -> 2. Build options
   External repositories: http://mirror.centos.org/centos/7/sclo/x86_64/rh/ 
 ```
 
-Create Copr configuration file (= describe `$COPR_CONFIG_FILE`) for `copr-cli` command.
+Create Copr configuration file (= I describe it as `$COPR_CONFIG_FILE`) for `copr-cli` command.
 You can get the content of the file from somewhere of the Internal Copr web site.
 
 * `${HOME}/.config/copr` (for the case of Fedora Copr and `fedpkg`)
@@ -58,10 +58,11 @@ copr_url = your_copr_repo_url
 ### Build with rpmlb command!
 
 Activate Kerberos login for `fedpkg` or `rhpkg`.
-Use custom file in this case.
-Use custom file `tests/fixtures/custom/fedpkg_copr.yml` for the case of `fedpkg` and Fedora Copr or
-`tests/fixtures/custom/rhpkg_internal_copr.yml` for the case of `fedpkg` and Internal Copr.
-I describe the custom file as `$CUSTOM_FILE`.
+Use below custom file (I describe the custom file as `$CUSTOM_FILE`) in this case.
+
+* `tests/fixtures/custom/fedpkg_copr.yml` (for the case of Fedora Copr and `fedpkg`)
+or
+* `tests/fixtures/custom/rhpkg_internal_copr.yml` (for the case of Internal Copr and `fedpkg`)
 
 Let's run.
 
@@ -98,7 +99,7 @@ Take note that `--download` option are removed to run building only on below com
 ```
 $ rpmlb \
   --build custom \
-  --custom-file tests/fixtures/custom/rhpkg_internal_copr.yml \
+  --custom-file $CUSTOM_FILE \
   --work-directory $HOME/tmp/rpmlb_work_dir \
   --resume 12 \
   ../rhscl-rebuild-recipes/ror.yml \
