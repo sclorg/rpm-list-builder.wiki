@@ -57,17 +57,20 @@ copr_url = your_copr_repo_url
 
 ### Build with rpmlb command!
 
-Activate Kerberos login for `rhpkg`.
-Below are `rpmlb` command to build with `rhpkg` and "Internal Copr".
+Activate Kerberos login for `fedpkg` or `rhpkg`.
+Use custom file in this case.
+Use custom file `tests/fixtures/custom/fedpkg_copr.yml` for the case of `fedpkg` and Fedora Copr or
+`tests/fixtures/custom/rhpkg_internal_copr.yml` for the case of `fedpkg` and Internal Copr.
+I describe the custom file as `$CUSTOM_FILE`.
+
 Let's run.
 
 ```
 $ rpmlb \
-  --download rhpkg \
-  --branch rhscl-2.4-rh-ror50-rhel-7 \
-  --work-directory $HOME/tmp/rpmlb_work_dir \
+  --download custom \
   --build custom \
-  --custom-file tests/fixtures/custom/rhpkg_internal_copr.yml \
+  --custom-file $CUSTOM_FILE \
+  --work-directory $HOME/tmp/rpmlb_work_dir \
   ../rhscl-rebuild-recipes/ror.yml \
   rh-ror50 2>&1 | tee rpmlb.log
 ```
@@ -94,9 +97,9 @@ Take note that `--download` option are removed to run building only on below com
 
 ```
 $ rpmlb \
-  --work-directory $HOME/tmp/rpmlb_work_dir \
   --build custom \
   --custom-file tests/fixtures/custom/rhpkg_internal_copr.yml \
+  --work-directory $HOME/tmp/rpmlb_work_dir \
   --resume 12 \
   ../rhscl-rebuild-recipes/ror.yml \
   rh-ror50 2>&1 | tee rpmlb.log
