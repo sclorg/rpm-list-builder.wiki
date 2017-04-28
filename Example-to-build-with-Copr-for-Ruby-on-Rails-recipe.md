@@ -42,7 +42,7 @@ Create `${HOME}/.config/copr-internal` file for `copr-cli` command.
 You can get the content of the file from somewhere of the Internal Copr web site.
 
 ```
-$ cat ~/.config/copr-internal 
+cat ~/.config/copr-internal 
 [copr-cli]
 login = nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn
 username = your_account_name
