@@ -95,7 +95,7 @@ After downloading, `rpmlb` starts building packages.
 You may fail to build for some reasons.
 In that case, you can resume from any position of packages.
 Sample is a case to resume from 012's package build.
-Take note that --download option are removed to run building only on below command.
+Take note that `--download` option are removed to run building only on below command.
 
 ```
 rpmlb \
@@ -107,6 +107,6 @@ rpmlb \
   rh-ror50 2>&1 | tee rpmlb.log
 ```
 
-[1] https://github.com/sclorg/rpm-list-builder/blob/master/docs/users_guide.md
-[2] https://github.com/sclorg/rpm-list-builder/blob/master/README.md
-[3] https://copr.fedorainfracloud.org/coprs/jaruga/rh-ror50-test/
+* [1] https://github.com/sclorg/rpm-list-builder/blob/master/docs/users_guide.md
+* [2] https://github.com/sclorg/rpm-list-builder/blob/master/README.md
+* [3] https://copr.fedorainfracloud.org/coprs/jaruga/rh-ror50-test/
